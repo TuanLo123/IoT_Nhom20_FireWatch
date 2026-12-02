@@ -8,3 +8,6 @@ ai-service/models/*.pt
 backend/target/
 backend/data/
 *.db
+
+.codex-build/
+.codex-finalizer/
