@@ -1,0 +1,44 @@
+{"kind":"deck","id":"pr/6tqsi5","name":"Deck"}
+{"kind":"layout","layoutId":"97e967b0-cd6a-4adc-8552-4e7d22d1857f","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"c2109702-5ca0-4077-a0b9-40f9fe8af9a6","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/2ij1xl","slide":1,"title":"HUIT","textShapes":25}
+{"kind":"textbox","id":"sh/yp8v61oj","slide":1,"text":"HUIT","textPreview":"HUIT","textChars":4,"textLines":1,"bbox":[42,18,78,42]}
+{"kind":"textbox","id":"sh/lszehw7a","slide":1,"text":"TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG TP. HCM","textPreview":"TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG TP. HCM","textChars":34,"textLines":1,"bbox":[120,16,475,28]}
+{"kind":"textbox","id":"sh/krqd8r6p","slide":1,"text":"HCMC UNIVERSITY OF INDUSTRY AND TRADE","textPreview":"HCMC UNIVERSITY OF INDUSTRY AND TRADE","textChars":37,"textLines":1,"bbox":[120,42,420,20]}
+{"kind":"shape","id":"sh/7u1wj6pg","slide":1,"bbox":[0,67,1280,2]}
+{"kind":"textbox","id":"sh/6tsva1ov","slide":1,"text":"THÀNH PHẦN VÀ LUỒNG ĐIỀU KHIỂN HỆ THỐNG","textPreview":"THÀNH PHẦN VÀ LUỒNG ĐIỀU KHIỂN HỆ THỐNG","textChars":39,"textLines":1,"bbox":[70,85,1120,54]}
+{"kind":"shape","id":"sh/tgjelg76","slide":1,"bbox":[70,142,100,6]}
+{"kind":"textbox","id":"sh/8fadcb61","slide":1,"text":"NHẬN DIỆN VÀ CẢNH BÁO","textPreview":"NHẬN DIỆN VÀ CẢNH BÁO","textChars":21,"textLines":1,"bbox":[70,164,310,26]}
+{"kind":"textbox","id":"sh/vi1wnqpc","slide":1,"text":"ĐIỀU KHIỂN PHUN NƯỚC","textPreview":"ĐIỀU KHIỂN PHUN NƯỚC","textChars":20,"textLines":1,"bbox":[70,382,190,26]}
+{"kind":"textbox","id":"sh/uhsfelor","slide":1,"text":"CAMERA EZVIZ\nTruyền hình ảnh RTSP","textPreview":"CAMERA EZVIZ | Truyền hình ảnh RTSP","textChars":33,"textLines":2,"bbox":[70,202,160,88]}
+{"kind":"textbox","id":"sh/4bqtwf2l","slide":1,"text":"MÔ-ĐUN AI\nNhận diện lửa và khói","textPreview":"MÔ-ĐUN AI | Nhận diện lửa và khói","textChars":31,"textLines":2,"bbox":[275,202,160,88]}
+{"kind":"textbox","id":"sh/5cja5kjq","slide":1,"text":"SPRING BOOT\nXử lý sự cố và điều phối","textPreview":"SPRING BOOT | Xử lý sự cố và điều phối","textChars":36,"textLines":2,"bbox":[480,202,175,88]}
+{"kind":"textbox","id":"sh/i98bu5kf","slide":1,"text":"TELEGRAM\nGửi ảnh và nút xác nhận","textPreview":"TELEGRAM | Gửi ảnh và nút xác nhận","textChars":32,"textLines":2,"bbox":[705,202,175,88]}
+{"kind":"textbox","id":"sh/jahs3a10","slide":1,"text":"WEBSITE\nTrạng thái và lịch sử","textPreview":"WEBSITE | Trạng thái và lịch sử","textChars":29,"textLines":2,"bbox":[930,202,175,88]}
+{"kind":"shape","id":"sh/sfat0f2h","slide":1,"bbox":[230,246,45,0]}
+{"kind":"shape","id":"sh/tgju9kj2","slide":1,"bbox":[435,246,45,0]}
+{"kind":"shape","id":"sh/6dsbypkb","slide":1,"bbox":[655,246,50,0]}
+{"kind":"shape","id":"sh/re1c7a1w","slide":1,"bbox":[655,246,275,0]}
+{"kind":"textbox","id":"sh/g3ut4z2d","slide":1,"text":"Kết quả nhận diện","textPreview":"Kết quả nhận diện","textChars":17,"textLines":1,"bbox":[407,175,160,24]}
+{"kind":"textbox","id":"sh/143ud4jy","slide":1,"text":"Cảnh báo kèm ảnh","textPreview":"Cảnh báo kèm ảnh","textChars":16,"textLines":1,"bbox":[642,175,150,24]}
+{"kind":"textbox","id":"sh/p0zaxkb2","slide":1,"text":"Lưu sự cố","textPreview":"Lưu sự cố","textChars":9,"textLines":1,"bbox":[874,175,120,24]}
+{"kind":"textbox","id":"sh/ozqtozux","slide":1,"text":"Người dùng chọn PHUN 3 / 5 / 10 GIÂY hoặc DỪNG KHẨN CẤP","textPreview":"Người dùng chọn PHUN 3 / 5 / 10 GIÂY hoặc DỪNG KHẨN CẤP","textChars":55,"textLines":1,"bbox":[655,310,430,42]}
+{"kind":"shape","id":"sh/nyhsvutc","slide":1,"bbox":[567.5,290,225,0]}
+{"kind":"textbox","id":"sh/2xobmpcr","slide":1,"text":"MQTT BROKER\nTruyền lệnh và trạng thái","textPreview":"MQTT BROKER | Truyền lệnh và trạng thái","textChars":37,"textLines":2,"bbox":[70,430,175,88]}
+{"kind":"textbox","id":"sh/xozu14be","slide":1,"text":"ESP8266\nNhận lệnh qua Wi-Fi","textPreview":"ESP8266 | Nhận lệnh qua Wi-Fi","textChars":27,"textLines":2,"bbox":[290,430,160,88]}
+{"kind":"textbox","id":"sh/c3qtszut","slide":1,"text":"RELAY 5V\nĐóng hoặc ngắt nguồn","textPreview":"RELAY 5V | Đóng hoặc ngắt nguồn","textChars":29,"textLines":2,"bbox":[495,430,160,88]}
+{"kind":"textbox","id":"sh/b2hszut8","slide":1,"text":"BƠM MINI 5V\nHút nước từ chai chứa","textPreview":"BƠM MINI 5V | Hút nước từ chai chứa","textChars":33,"textLines":2,"bbox":[700,430,175,88]}
+{"kind":"shape","id":"sh/a18bqpcn","slide":1,"bbox":[245,474,45,0]}
+{"kind":"shape","id":"sh/dsfap0bu","slide":1,"bbox":[450,474,45,0]}
+{"kind":"shape","id":"sh/s76tgfup","slide":1,"bbox":[655,474,45,0]}
+{"kind":"shape","id":"sh/i10zahob","slide":1,"bbox":[157.5,290,410,140]}
+{"kind":"textbox","id":"sh/j2tg3m5g","slide":1,"text":"Publish lệnh MQTT","textPreview":"Publish lệnh MQTT","textChars":17,"textLines":1,"bbox":[258,382,150,28]}
+{"kind":"textbox","id":"sh/4n2hcr61","slide":1,"text":"PHẢN HỒI\nBơm đang chạy / đã dừng","textPreview":"PHẢN HỒI | Bơm đang chạy / đã dừng","textChars":32,"textLines":2,"bbox":[930,430,175,88]}
+{"kind":"shape","id":"sh/5obi5wnm","slide":1,"bbox":[875,474,55,0]}
+{"kind":"shape","id":"sh/6pkzeho7","slide":1,"bbox":[567.5,290,450,140]}
+{"kind":"textbox","id":"sh/rqt07m5s","slide":1,"text":"Trạng thái trả về Website và Telegram","textPreview":"Trạng thái trả về Website và Telegram","textChars":37,"textLines":1,"bbox":[877,390,260,32]}
+{"kind":"textbox","id":"sh/sr2hgr6d","slide":1,"text":"AN TOÀN  •  Bơm chỉ chạy sau khi người dùng xác nhận  •  ESP8266 tự ngắt khi hết thời gian  •  Lệnh dừng khẩn cấp có mức ưu tiên cao nhất","textPreview":"AN TOÀN  •  Bơm chỉ chạy sau khi người dùng xác nhận  •  ESP8266 tự ngắt khi hết thời gian  •  Lệnh dừng khẩn cấp có mức ưu tiên cao nhất","textChars":137,"textLines":1,"bbox":[70,560,1035,66]}
+{"kind":"textbox","id":"sh/tsbi9wny","slide":1,"text":"Camera → AI → Backend → Telegram; xác nhận → MQTT → ESP8266 → Relay → Bơm","textPreview":"Camera → AI → Backend → Telegram; xác nhận → MQTT → ESP8266 → Relay → Bơm","textChars":73,"textLines":1,"bbox":[70,640,1100,34]}
+{"kind":"shape","id":"sh/mtgz2xo3","slide":1,"bbox":[0,697,1280,23]}
+{"kind":"textbox","id":"sh/7u9gv25o","slide":1,"text":"IoT • Nhóm 20","textPreview":"IoT • Nhóm 20","textChars":13,"textLines":1,"bbox":[22,699,200,18]}
+{"kind":"notes","id":"nt/2ij1xl","slide":1,"text":"Luồng điều khiển: AI gửi sự cố tới Spring Boot. Spring Boot gửi ảnh cảnh báo qua Telegram. Khi người dùng xác nhận, backend publish lệnh MQTT. ESP8266 nhận lệnh, điều khiển relay và tự ngắt bơm khi hết thời gian. ESP8266 gửi trạng thái trở lại backend qua MQTT."}

@@ -1,0 +1,10 @@
+.DS_Store
+.env
+firmware/**/secrets.h
+.venv/
+__pycache__/
+*.pyc
+ai-service/models/*.pt
+backend/target/
+backend/data/
+*.db

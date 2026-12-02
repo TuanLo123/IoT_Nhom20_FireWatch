@@ -1,0 +1,41 @@
+services:
+  node-red:
+    image: nodered/node-red:latest
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "127.0.0.1:1880:1880"
+    volumes:
+      - ./node-red/data:/data
+    depends_on: [mqtt]
+  # MQTT broker for local ESP8266 testing (no authentication yet).
+  mqtt:
+    image: eclipse-mosquitto:2
+    command: ["mosquitto", "-c", "/mosquitto-no-auth.conf"]
+    ports:
+      - "1883:1883"
+  ai-service:
+    build: ./ai-service
+    environment:
+      MODEL_PATH: models/best.pt
+      BACKEND_ALERT_URL: http://backend:8080/api/alerts
+      RTSP_URL: ${RTSP_URL:-}
+      CONFIDENCE_THRESHOLD: ${CONFIDENCE_THRESHOLD:-0.45}
+      ALERT_COOLDOWN_SECONDS: ${ALERT_COOLDOWN_SECONDS:-10}
+      OPENCV_FFMPEG_CAPTURE_OPTIONS: rtsp_transport;tcp
+    ports: ["8000:8000"]
+    volumes:
+      - ./ai-service/models:/app/models
+  backend:
+    build: ./backend
+    environment:
+      AI_SERVICE_URL: http://ai-service:8000
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      TELEGRAM_POLL_DELAY_MS: ${TELEGRAM_POLL_DELAY_MS:-1000}
+      PUMP_MAX_RUN_SECONDS: ${PUMP_MAX_RUN_SECONDS:-15}
+      NODE_RED_ENABLED: "true"
+      NODE_RED_URL: http://node-red:1880
+      PUMP_HARDWARE_ENABLED: ${PUMP_HARDWARE_ENABLED:-false}
+    ports: ["8080:8080"]
+    depends_on: [ai-service]

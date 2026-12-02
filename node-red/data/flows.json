@@ -1,0 +1,860 @@
+[
+    {
+        "id": "firewatch-main",
+        "type": "tab",
+        "label": "FireWatch",
+        "disabled": true,
+        "info": "Luồng trống, chờ triển khai điều khiển bơm sau khi xác nhận relay."
+    },
+    {
+        "id": "fw-nodered-simulation",
+        "type": "tab",
+        "label": "FireWatch - Simulation",
+        "disabled": false,
+        "info": "Chỉ mô phỏng phần mềm. Topic firewatch/simulation/pump/* không trùng topic ESP/LED. Import vào tab mới. Tắt tab khung cũ chưa cấu hình trước khi Deploy."
+    },
+    {
+        "id": "fw-hardware",
+        "type": "tab",
+        "label": "FireWatch - Hardware",
+        "disabled": false,
+        "info": "Relay that can turn on a real pump. ESP max 5s, current-session commands only. Enable PUMP_HARDWARE_ENABLED=true manually after flashing ESP. No inject simulation nodes."
+    },
+    {
+        "id": "sim-broker",
+        "type": "mqtt-broker",
+        "name": "IoT_N20 MQTT simulation",
+        "broker": "mqtt",
+        "port": "1883",
+        "clientid": "firewatch-nodered-simulation",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {}
+    },
+    {
+        "id": "hw-broker",
+        "type": "mqtt-broker",
+        "name": "Mosquitto IoT_N20 hardware",
+        "broker": "mqtt",
+        "port": "1883",
+        "clientid": "firewatch-nodered-hardware",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "10",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "closeTopic": "",
+        "willTopic": ""
+    },
+    {
+        "id": "075e6778951c6eaf",
+        "type": "http in",
+        "z": "firewatch-main",
+        "name": "",
+        "url": "",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 310,
+        "y": 380,
+        "wires": [
+            [
+                "55a4543ee49d4462"
+            ]
+        ]
+    },
+    {
+        "id": "55a4543ee49d4462",
+        "type": "json",
+        "z": "firewatch-main",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 530,
+        "y": 380,
+        "wires": [
+            [
+                "3f768842b7a8ccfa"
+            ]
+        ]
+    },
+    {
+        "id": "3f768842b7a8ccfa",
+        "type": "switch",
+        "z": "firewatch-main",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 730,
+        "y": 380,
+        "wires": [
+            [
+                "d62745002d4f6de6",
+                "8d3b6ee1dddd2380"
+            ]
+        ]
+    },
+    {
+        "id": "d62745002d4f6de6",
+        "type": "change",
+        "z": "firewatch-main",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 880,
+        "y": 300,
+        "wires": [
+            [
+                "17cffea05861c2bb"
+            ]
+        ]
+    },
+    {
+        "id": "17cffea05861c2bb",
+        "type": "mqtt out",
+        "z": "firewatch-main",
+        "name": "",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "x": 1070,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "8d3b6ee1dddd2380",
+        "type": "change",
+        "z": "firewatch-main",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 880,
+        "y": 460,
+        "wires": [
+            [
+                "994e629a0fc95df9"
+            ]
+        ]
+    },
+    {
+        "id": "994e629a0fc95df9",
+        "type": "http response",
+        "z": "firewatch-main",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 1070,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "e7541fcb214baf04",
+        "type": "mqtt in",
+        "z": "firewatch-main",
+        "name": "",
+        "topic": "",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 310,
+        "y": 620,
+        "wires": [
+            [
+                "15d9d9053dc8f2d2"
+            ]
+        ]
+    },
+    {
+        "id": "15d9d9053dc8f2d2",
+        "type": "json",
+        "z": "firewatch-main",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 530,
+        "y": 600,
+        "wires": [
+            [
+                "663463d3d04c1ff7",
+                "458f34dcb5e767a3"
+            ]
+        ]
+    },
+    {
+        "id": "663463d3d04c1ff7",
+        "type": "http request",
+        "z": "firewatch-main",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": false,
+        "url": "",
+        "persist": false,
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 770,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "458f34dcb5e767a3",
+        "type": "debug",
+        "z": "firewatch-main",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "sim-info",
+        "type": "comment",
+        "z": "fw-nodered-simulation",
+        "name": "MÔ PHỎNG: Java → HTTP → MQTT; nút Inject giả lập phản hồi ESP",
+        "info": "Không có phần cứng. HTTP 202 chỉ xác nhận Node-RED tiếp nhận, không xác nhận MQTT/ESP. Debug mqtt in xác nhận broker nhận lệnh. Sau đó bấm inject để giả lập phản hồi. Backend tự gửi OFF khi thời gian ON hết.",
+        "x": 450,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "sim-http-in",
+        "type": "http in",
+        "z": "fw-nodered-simulation",
+        "name": "Java gửi lệnh mô phỏng",
+        "url": "/firewatch/simulation/pump/command",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 120,
+        "wires": [
+            [
+                "sim-validate"
+            ]
+        ]
+    },
+    {
+        "id": "sim-validate",
+        "type": "function",
+        "z": "fw-nodered-simulation",
+        "name": "Kiểm tra ID, ON/OFF, thời hạn, simulation",
+        "func": "const p = msg.payload;\n\nif (p && typeof p.expiresAt === \"number\") {\n  p.expiresAt = new Date(p.expiresAt * 1000).toISOString();\n}\n\nconst valid = p && typeof p === \"object\" && p.simulation === true\n  && typeof p.commandId === \"string\" && /^[0-9a-f-]{36}$/i.test(p.commandId)\n  && [\"ON\", \"OFF\"].includes(p.command)\n  && Number.isInteger(p.durationSeconds)\n  && (p.command === \"ON\" ? p.durationSeconds >= 1 && p.durationSeconds <= 60 : p.durationSeconds === 0)\n  && Number.isFinite(Date.parse(p.expiresAt)) && Date.parse(p.expiresAt) > Date.now()\n  && Date.parse(p.expiresAt) <= Date.now() + 65000;\n\nif (!valid) {\n  msg.statusCode = 400;\n  msg.payload = {accepted:false, simulation:true, error:\"Invalid simulation command\"};\n  return [null, msg];\n}\n\nconst command = {payload:JSON.stringify(p), topic:\"firewatch/simulation/pump/command\"};\nmsg.statusCode = 202;\nmsg.payload = {accepted:true, simulation:true, commandId:p.commandId, message:\"Received only; waiting for simulated feedback\"};\nreturn [command, msg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 120,
+        "wires": [
+            [
+                "sim-mqtt-out"
+            ],
+            [
+                "sim-http-response"
+            ]
+        ]
+    },
+    {
+        "id": "sim-mqtt-out",
+        "type": "mqtt out",
+        "z": "fw-nodered-simulation",
+        "name": "MQTT lệnh mô phỏng",
+        "topic": "firewatch/simulation/pump/command",
+        "qos": "0",
+        "retain": "false",
+        "broker": "sim-broker",
+        "x": 950,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "sim-http-response",
+        "type": "http response",
+        "z": "fw-nodered-simulation",
+        "name": "Trả 202 / 400 về Java",
+        "statusCode": "",
+        "headers": {
+            "content-type": "application/json"
+        },
+        "x": 950,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "sim-observe",
+        "type": "mqtt in",
+        "z": "fw-nodered-simulation",
+        "name": "Broker đã nhận lệnh",
+        "topic": "firewatch/simulation/pump/command",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "sim-broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 300,
+        "wires": [
+            [
+                "sim-command-json"
+            ]
+        ]
+    },
+    {
+        "id": "sim-command-json",
+        "type": "json",
+        "z": "fw-nodered-simulation",
+        "name": "Đọc JSON lệnh",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 440,
+        "y": 300,
+        "wires": [
+            [
+                "sim-save-command",
+                "sim-debug-command"
+            ]
+        ]
+    },
+    {
+        "id": "sim-save-command",
+        "type": "function",
+        "z": "fw-nodered-simulation",
+        "name": "Ghi nhớ lệnh chờ xác nhận",
+        "func": "flow.set('lastSimulationCommand', msg.payload); return null;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "flow.set('lastSimulationCommand', null);",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sim-debug-command",
+        "type": "debug",
+        "z": "fw-nodered-simulation",
+        "name": "MQTT command đã nhận",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 760,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "sim-inject",
+        "type": "inject",
+        "z": "fw-nodered-simulation",
+        "name": "Giả lập ESP xác nhận lệnh mới nhất",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 480,
+        "wires": [
+            [
+                "sim-ack"
+            ]
+        ]
+    },
+    {
+        "id": "sim-ack",
+        "type": "function",
+        "z": "fw-nodered-simulation",
+        "name": "Tạo phản hồi MÔ PHỎNG",
+        "func": "const p = flow.get('lastSimulationCommand');\nif (!p || p.simulation !== true || Date.parse(p.expiresAt) <= Date.now()) {\n  node.warn(\"Chưa có lệnh còn hạn. Gửi ON/OFF từ Java trước rồi bấm nút này.\");\n  return null;\n}\nmsg.payload = JSON.stringify({commandId:p.commandId, running:p.command === \"ON\", simulation:true});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 480,
+        "wires": [
+            [
+                "sim-status-out"
+            ]
+        ]
+    },
+    {
+        "id": "sim-status-out",
+        "type": "mqtt out",
+        "z": "fw-nodered-simulation",
+        "name": "MQTT trạng thái giả lập",
+        "topic": "firewatch/simulation/pump/status",
+        "qos": "0",
+        "retain": "false",
+        "broker": "sim-broker",
+        "x": 950,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "sim-status-in",
+        "type": "mqtt in",
+        "z": "fw-nodered-simulation",
+        "name": "Nhận phản hồi giả lập",
+        "topic": "firewatch/simulation/pump/status",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "sim-broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 620,
+        "wires": [
+            [
+                "sim-status-json"
+            ]
+        ]
+    },
+    {
+        "id": "sim-status-json",
+        "type": "json",
+        "z": "fw-nodered-simulation",
+        "name": "Đọc JSON trạng thái",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 440,
+        "y": 620,
+        "wires": [
+            [
+                "sim-http-feedback",
+                "sim-debug-status"
+            ]
+        ]
+    },
+    {
+        "id": "sim-http-feedback",
+        "type": "http request",
+        "z": "fw-nodered-simulation",
+        "name": "POST trạng thái về Java",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://backend:8080/api/pump/simulation/feedback",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 740,
+        "y": 600,
+        "wires": [
+            [
+                "sim-debug-result"
+            ]
+        ]
+    },
+    {
+        "id": "sim-debug-status",
+        "type": "debug",
+        "z": "fw-nodered-simulation",
+        "name": "Trạng thái MÔ PHỎNG",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 740,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "sim-debug-result",
+        "type": "debug",
+        "z": "fw-nodered-simulation",
+        "name": "Java xác nhận / từ chối feedback",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 1110,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "sim-catch",
+        "type": "catch",
+        "z": "fw-nodered-simulation",
+        "name": "Lỗi flow",
+        "scope": null,
+        "uncaught": false,
+        "x": 160,
+        "y": 780,
+        "wires": [
+            [
+                "sim-errors"
+            ]
+        ]
+    },
+    {
+        "id": "sim-errors",
+        "type": "debug",
+        "z": "fw-nodered-simulation",
+        "name": "Lỗi mô phỏng",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "error",
+        "targetType": "msg",
+        "x": 440,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "hw-comment",
+        "type": "comment",
+        "z": "fw-hardware",
+        "name": "BƠM THẬT • Mỗi lần tối đa 5 giây • Không có inject giả lập",
+        "info": "ON requires a recent ESP heartbeat and synchronized clock. OFF does not require clock sync. Keep editor and unauthenticated demo MQTT on trusted LAN only.",
+        "x": 480,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "hw-http",
+        "type": "http in",
+        "z": "fw-hardware",
+        "name": "Java → yêu cầu phun/dừng",
+        "url": "/firewatch/hardware/pump/command",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 180,
+        "y": 130,
+        "wires": [
+            [
+                "hw-check"
+            ]
+        ]
+    },
+    {
+        "id": "hw-check",
+        "type": "function",
+        "z": "fw-hardware",
+        "name": "Kiểm tra lệnh + ESP đang online",
+        "func": "const p=msg.payload;\nif (!p || typeof p !== \"object\") {\n  msg.statusCode=400; msg.payload={accepted:false,error:\"Invalid body\"}; return [null,msg];\n}\nif(typeof p.expiresAt===\"number\") p.expiresAt=new Date(p.expiresAt*1000).toISOString();\nconst expiry=Date.parse(p.expiresAt);\nconst good=p.simulation===false && typeof p.commandId===\"string\" &&\n /^[0-9a-f-]{36}$/i.test(p.commandId) && [\"ON\",\"OFF\"].includes(p.command) &&\n Number.isInteger(p.durationSeconds) &&\n (p.command===\"ON\" ? p.durationSeconds>=1 && p.durationSeconds<=5 : p.durationSeconds===0) &&\n Number.isFinite(expiry) && expiry>Date.now() && expiry<=Date.now()+65000;\nif(!good) {\n msg.statusCode=400; msg.payload={accepted:false,error:\"Invalid hardware command\"}; return [null,msg];\n}\nconst device=flow.get(\"hardwareDevice\");\nif(!device || Date.now()-device.seenAt>6000 || (p.command===\"ON\" && (!device.clockReady || device.running))) {\n msg.statusCode=503; msg.payload={accepted:false,error:\"ESP offline, clock not ready, or already running\"}; return [null,msg];\n}\nconst out={payload:JSON.stringify({...p,sessionId:device.sessionId,expiresAtUnix:Math.floor(expiry/1000)})};\nmsg.statusCode=202; msg.payload={accepted:true,simulation:false,commandId:p.commandId};\nreturn [out,msg];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "flow.set('hardwareDevice', null); flow.set('lastHardwareAck', null);",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 130,
+        "wires": [
+            [
+                "hw-out"
+            ],
+            [
+                "hw-response"
+            ]
+        ]
+    },
+    {
+        "id": "hw-out",
+        "type": "mqtt out",
+        "z": "fw-hardware",
+        "name": "Gửi lệnh thật tới ESP",
+        "topic": "firewatch/hardware/pump/command",
+        "qos": "0",
+        "retain": "false",
+        "broker": "hw-broker",
+        "x": 930,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "hw-response",
+        "type": "http response",
+        "z": "fw-hardware",
+        "name": "Trả kết quả tiếp nhận",
+        "statusCode": "",
+        "headers": {
+            "content-type": "application/json"
+        },
+        "x": 930,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "hw-status",
+        "type": "mqtt in",
+        "z": "fw-hardware",
+        "name": "Trạng thái ESP thực tế",
+        "topic": "firewatch/hardware/pump/status",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "hw-broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 340,
+        "wires": [
+            [
+                "hw-json"
+            ]
+        ]
+    },
+    {
+        "id": "hw-json",
+        "type": "json",
+        "z": "fw-hardware",
+        "name": "Đọc trạng thái",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 420,
+        "y": 340,
+        "wires": [
+            [
+                "hw-state",
+                "hw-debug"
+            ]
+        ]
+    },
+    {
+        "id": "hw-state",
+        "type": "function",
+        "z": "fw-hardware",
+        "name": "Lưu heartbeat, chuyển xác nhận về Java",
+        "func": "const p=msg.payload;\nif(!p || p.simulation!==false || p.deviceId!==\"pump-1\" ||\n typeof p.sessionId!==\"string\" || typeof p.running!==\"boolean\") return null;\nflow.set(\"hardwareDevice\",{...p,seenAt:Date.now()});\nnode.status({fill:p.running?\"red\":\"green\",shape:\"dot\",text:p.running?\"Relay ON\":\"Relay OFF\"});\nif(typeof p.commandId!==\"string\" || p.commandId.length!==36) return null;\n// Only changed acknowledgements are forwarded; recurring heartbeat stays in Node-RED.\nconst key=p.sessionId+\":\"+p.commandId+\":\"+p.running;\nif(flow.get(\"lastHardwareAck\")===key) return null;\nflow.set(\"lastHardwareAck\",key);\nmsg.payload={commandId:p.commandId,running:p.running,simulation:false};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 340,
+        "wires": [
+            [
+                "hw-post"
+            ]
+        ]
+    },
+    {
+        "id": "hw-post",
+        "type": "http request",
+        "z": "fw-hardware",
+        "name": "ESP xác nhận → Java",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://backend:8080/api/pump/hardware/feedback",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 1100,
+        "y": 340,
+        "wires": [
+            [
+                "hw-result"
+            ]
+        ]
+    },
+    {
+        "id": "hw-debug",
+        "type": "debug",
+        "z": "fw-hardware",
+        "name": "ESP: trạng thái relay, không đo lưu lượng",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 760,
+        "y": 430,
+        "wires": []
+    },
+    {
+        "id": "hw-result",
+        "type": "debug",
+        "z": "fw-hardware",
+        "name": "Java nhận phản hồi",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 1350,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "hw-availability",
+        "type": "mqtt in",
+        "z": "fw-hardware",
+        "name": "ESP online / offline",
+        "topic": "firewatch/hardware/pump/availability",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "hw-broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 560,
+        "wires": [
+            [
+                "hw-online"
+            ]
+        ]
+    },
+    {
+        "id": "hw-online",
+        "type": "function",
+        "z": "fw-hardware",
+        "name": "Xóa trạng thái khi mất kết nối",
+        "func": "if(msg.payload==='offline') flow.set('hardwareDevice',null); return msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 560,
+        "wires": [
+            [
+                "hw-debug"
+            ]
+        ]
+    },
+    {
+        "id": "hw-error",
+        "type": "catch",
+        "z": "fw-hardware",
+        "name": "Lỗi hardware flow",
+        "scope": null,
+        "uncaught": false,
+        "x": 170,
+        "y": 680,
+        "wires": [
+            [
+                "hw-debug"
+            ]
+        ]
+    }
+]

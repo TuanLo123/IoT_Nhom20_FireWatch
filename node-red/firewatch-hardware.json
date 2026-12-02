@@ -1,0 +1,274 @@
+[
+  {
+    "id": "fw-hardware",
+    "type": "tab",
+    "label": "FireWatch - Hardware",
+    "disabled": false,
+    "info": "Relay that can turn on a real pump. ESP max 5s, current-session commands only. Enable PUMP_HARDWARE_ENABLED=true manually after flashing ESP. No inject simulation nodes."
+  },
+  {
+    "id": "hw-comment",
+    "type": "comment",
+    "z": "fw-hardware",
+    "name": "BƠM THẬT • Mỗi lần tối đa 5 giây • Không có inject giả lập",
+    "x": 480,
+    "y": 40,
+    "wires": [],
+    "info": "ON requires a recent ESP heartbeat and synchronized clock. OFF does not require clock sync. Keep editor and unauthenticated demo MQTT on trusted LAN only."
+  },
+  {
+    "id": "hw-http",
+    "type": "http in",
+    "z": "fw-hardware",
+    "name": "Java → yêu cầu phun/dừng",
+    "x": 180,
+    "y": 130,
+    "wires": [
+      [
+        "hw-check"
+      ]
+    ],
+    "url": "/firewatch/hardware/pump/command",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "hw-check",
+    "type": "function",
+    "z": "fw-hardware",
+    "name": "Kiểm tra lệnh + ESP đang online",
+    "x": 540,
+    "y": 130,
+    "wires": [
+      [
+        "hw-out"
+      ],
+      [
+        "hw-response"
+      ]
+    ],
+    "func": "const p=msg.payload;\nif (!p || typeof p !== \"object\") {\n  msg.statusCode=400; msg.payload={accepted:false,error:\"Invalid body\"}; return [null,msg];\n}\nif(typeof p.expiresAt===\"number\") p.expiresAt=new Date(p.expiresAt*1000).toISOString();\nconst expiry=Date.parse(p.expiresAt);\nconst good=p.simulation===false && typeof p.commandId===\"string\" &&\n /^[0-9a-f-]{36}$/i.test(p.commandId) && [\"ON\",\"OFF\"].includes(p.command) &&\n Number.isInteger(p.durationSeconds) &&\n (p.command===\"ON\" ? p.durationSeconds>=1 && p.durationSeconds<=5 : p.durationSeconds===0) &&\n Number.isFinite(expiry) && expiry>Date.now() && expiry<=Date.now()+65000;\nif(!good) {\n msg.statusCode=400; msg.payload={accepted:false,error:\"Invalid hardware command\"}; return [null,msg];\n}\nconst device=flow.get(\"hardwareDevice\");\nif(!device || Date.now()-device.seenAt>6000 || (p.command===\"ON\" && (!device.clockReady || device.running))) {\n msg.statusCode=503; msg.payload={accepted:false,error:\"ESP offline, clock not ready, or already running\"}; return [null,msg];\n}\nconst out={payload:JSON.stringify({...p,sessionId:device.sessionId,expiresAtUnix:Math.floor(expiry/1000)})};\nmsg.statusCode=202; msg.payload={accepted:true,simulation:false,commandId:p.commandId};\nreturn [out,msg];",
+    "outputs": 2,
+    "noerr": 0,
+    "initialize": "flow.set('hardwareDevice', null); flow.set('lastHardwareAck', null);",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "hw-out",
+    "type": "mqtt out",
+    "z": "fw-hardware",
+    "name": "Gửi lệnh thật tới ESP",
+    "x": 930,
+    "y": 100,
+    "wires": [],
+    "broker": "hw-broker",
+    "topic": "firewatch/hardware/pump/command",
+    "qos": "0",
+    "retain": "false"
+  },
+  {
+    "id": "hw-response",
+    "type": "http response",
+    "z": "fw-hardware",
+    "name": "Trả kết quả tiếp nhận",
+    "x": 930,
+    "y": 180,
+    "wires": [],
+    "statusCode": "",
+    "headers": {
+      "content-type": "application/json"
+    }
+  },
+  {
+    "id": "hw-status",
+    "type": "mqtt in",
+    "z": "fw-hardware",
+    "name": "Trạng thái ESP thực tế",
+    "x": 180,
+    "y": 340,
+    "wires": [
+      [
+        "hw-json"
+      ]
+    ],
+    "broker": "hw-broker",
+    "topic": "firewatch/hardware/pump/status",
+    "qos": "0",
+    "datatype": "utf8",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "hw-json",
+    "type": "json",
+    "z": "fw-hardware",
+    "name": "Đọc trạng thái",
+    "x": 420,
+    "y": 340,
+    "wires": [
+      [
+        "hw-state",
+        "hw-debug"
+      ]
+    ],
+    "property": "payload",
+    "action": "obj",
+    "pretty": false
+  },
+  {
+    "id": "hw-state",
+    "type": "function",
+    "z": "fw-hardware",
+    "name": "Lưu heartbeat, chuyển xác nhận về Java",
+    "x": 760,
+    "y": 340,
+    "wires": [
+      [
+        "hw-post"
+      ]
+    ],
+    "func": "const p=msg.payload;\nif(!p || p.simulation!==false || p.deviceId!==\"pump-1\" ||\n typeof p.sessionId!==\"string\" || typeof p.running!==\"boolean\") return null;\nflow.set(\"hardwareDevice\",{...p,seenAt:Date.now()});\nnode.status({fill:p.running?\"red\":\"green\",shape:\"dot\",text:p.running?\"Relay ON\":\"Relay OFF\"});\nif(typeof p.commandId!==\"string\" || p.commandId.length!==36) return null;\n// Only changed acknowledgements are forwarded; recurring heartbeat stays in Node-RED.\nconst key=p.sessionId+\":\"+p.commandId+\":\"+p.running;\nif(flow.get(\"lastHardwareAck\")===key) return null;\nflow.set(\"lastHardwareAck\",key);\nmsg.payload={commandId:p.commandId,running:p.running,simulation:false};\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "hw-post",
+    "type": "http request",
+    "z": "fw-hardware",
+    "name": "ESP xác nhận → Java",
+    "x": 1100,
+    "y": 340,
+    "wires": [
+      [
+        "hw-result"
+      ]
+    ],
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://backend:8080/api/pump/hardware/feedback",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [
+      {
+        "keyType": "other",
+        "keyValue": "Content-Type",
+        "valueType": "other",
+        "valueValue": "application/json"
+      }
+    ]
+  },
+  {
+    "id": "hw-debug",
+    "type": "debug",
+    "z": "fw-hardware",
+    "name": "ESP: trạng thái relay, không đo lưu lượng",
+    "x": 760,
+    "y": 430,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg"
+  },
+  {
+    "id": "hw-result",
+    "type": "debug",
+    "z": "fw-hardware",
+    "name": "Java nhận phản hồi",
+    "x": 1350,
+    "y": 340,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full"
+  },
+  {
+    "id": "hw-availability",
+    "type": "mqtt in",
+    "z": "fw-hardware",
+    "name": "ESP online / offline",
+    "x": 190,
+    "y": 560,
+    "wires": [
+      [
+        "hw-online"
+      ]
+    ],
+    "broker": "hw-broker",
+    "topic": "firewatch/hardware/pump/availability",
+    "qos": "0",
+    "datatype": "utf8",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "hw-online",
+    "type": "function",
+    "z": "fw-hardware",
+    "name": "Xóa trạng thái khi mất kết nối",
+    "x": 540,
+    "y": 560,
+    "wires": [
+      [
+        "hw-debug"
+      ]
+    ],
+    "func": "if(msg.payload==='offline') flow.set('hardwareDevice',null); return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "hw-error",
+    "type": "catch",
+    "z": "fw-hardware",
+    "name": "Lỗi hardware flow",
+    "x": 170,
+    "y": 680,
+    "wires": [
+      [
+        "hw-debug"
+      ]
+    ],
+    "scope": null,
+    "uncaught": false
+  },
+  {
+    "id": "hw-broker",
+    "type": "mqtt-broker",
+    "name": "Mosquitto IoT_N20 hardware",
+    "broker": "mqtt",
+    "port": "1883",
+    "clientid": "firewatch-nodered-hardware",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "10",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "closeTopic": "",
+    "willTopic": ""
+  }
+]
